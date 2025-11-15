@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}!</p>
+
+    <h2>Monitored Websites</h2>
+    {% if websites %}
+        <ul>
+            {% for website in websites %}
+                <li>{{ website.url }} - Status: {{ website.status }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You are not monitoring any websites yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('add_website') }}">Add a new website</a>
+{% endblock %}

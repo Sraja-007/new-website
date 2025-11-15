@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Website{% endblock %}
+
+{% block content %}
+    <h1>Add a New Website to Monitor</h1>
+    <form method="POST" action="{{ url_for('add_website') }}">
+        <label for="url">Website URL:</label>
+        <input type="text" id="url" name="url" required>
+        <button type="submit">Add Website</button>
+    </form>
+{% endblock %}
