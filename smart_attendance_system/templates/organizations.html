@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Organizations{% endblock %}
+
+{% block content %}
+    <h1>My Organizations</h1>
+    <a href="{{ url_for('create_organization') }}">Create New Organization</a>
+    <ul>
+        {% for org in organizations %}
+            <li><a href="{{ url_for('view_organization', org_id=org.id) }}">{{ org.name }}</a></li>
+        {% else %}
+            <li>No organizations found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

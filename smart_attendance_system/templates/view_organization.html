@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ organization.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ organization.name }}</h1>
+    <a href="{{ url_for('add_employee', org_id=organization.id) }}">Add Employee</a>
+    <a href="{{ url_for('view_attendance', org_id=organization.id) }}">View Attendance</a>
+    <h2>Employees</h2>
+    <ul>
+        {% for employee in organization.employees %}
+            <li>
+                {{ employee.name }} - RFID: {{ employee.rfid }}
+                <form action="{{ url_for('check_in', employee_id=employee.id) }}" method="post" style="display: inline;">
+                    <button type="submit">Check In</button>
+                </form>
+            </li>
+        {% else %}
+            <li>No employees found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

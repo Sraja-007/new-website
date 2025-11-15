@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Organization{% endblock %}
+
+{% block content %}
+    <h1>Create Organization</h1>
+    <form method="post">
+        <label for="name">Organization Name</label>
+        <input type="text" name="name" id="name" required>
+        <button type="submit">Create</button>
+    </form>
+{% endblock %}
